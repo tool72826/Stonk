@@ -1,0 +1,31 @@
+# data
+data/
+*.csv.gz
+*.parquet
+*.sqlite
+*.db
+
+# secrets / env
+.env
+.env.*
+*.key
+*.pem
+*.token
+secrets/
+credentials*
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# notebooks / os
+.ipynb_checkpoints/
+.DS_Store
