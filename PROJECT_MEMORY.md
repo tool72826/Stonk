@@ -1,14 +1,14 @@
 # PROJECT_MEMORY — STONK (private mirror of Docs/PROJECT_STATE.md)
 
-Last updated: 2026-12-03T07:10:00Z / 12:55 NPT
+Last updated: 2026-12-03T10:32:00Z / 16:17 NPT (GitHub server time; s4 commit timestamp is the cross-check anchor)
 
 ## Current gate
-GATE 000 (Research Lock): research complete, verdict PASS_WITH_CONDITIONS; **published to both repos 2026-12-03 (05:12–05:55 UTC)**. **Architect verdict (relayed by USER 2026-12-03 ~07:00 UTC): revision round R1, fixes R1.1–R1.6 — BLOCKED / WAITING_R1_SPEC: the fix list was lost in the session context handoff and exists nowhere GLM can read (evidence: Docs PROJECT_STATE.md Blockers #3); verbatim re-paste requested from USER.** Per Workflow Amendment v2.1 (Docs decisions/decisions.md ADR-0008): no engine code before APPROVED relayed by USER; no Gate 001 work; GLM does not define scope. Repos: github.com/tool72826/Docs (public audit surface) + github.com/tool72826/Stonk (private — this repo; GitHub displays the contract name STONK as "Stonk").
+GATE 000 (Research Lock): research complete, verdict PASS_WITH_CONDITIONS; **published to both repos 2026-12-03 (05:12–06:24 UTC / 10:57–12:09 NPT)**. **Architect verdict (relayed by USER 2026-12-03, est. ~10:00 UTC / ~15:45 NPT — bracketed by commits d6 06:24:43Z and d7 10:11:23Z): revision round R1, fixes R1.1–R1.6 — BLOCKED / WAITING_R1_SPEC: the fix list was lost in the session context handoff and exists nowhere GLM can read (evidence: Docs PROJECT_STATE.md Blockers #3); verbatim re-paste requested from USER.** Per Workflow Amendment v2.1 (Docs decisions/decisions.md ADR-0008): no engine code before APPROVED relayed by USER; no Gate 001 work; GLM does not define scope. Repos: github.com/tool72826/Docs (public audit surface) + github.com/tool72826/Stonk (private — this repo; GitHub displays the contract name STONK as "Stonk").
 
 ## Blockers
 1. ~~Repo creation (403 on create_repository — integration lacks repo-creation scope)~~ RESOLVED 2026-12-03: user created both repos manually; staged bundle pushed as initial content (commits below).
 2. Web research budget (15 calls/session) exhausted: literature verification + primary-source fetches (NEPSE notice, SEBON directive text, Finance Act 2083/Gazette/IRD, CDSC bylaws, NepseUnofficialApi / NepseAPI-Unofficial, NepseAlpha export, NRB endpoints) queued for next session.
-3. R1.1–R1.6 spec lost in session context handoff (BLOCKED, recorded 2026-12-03 ~07:05 UTC): the Architect's Gate 000 revision list reached GLM only in a truncated chat message; not found in either repo (Docs last commit d6 06:24 UTC; Stonk last commit s2), local staging, upload/, or Drive. Verbatim re-paste requested from USER; no fixes fabricated (ADR-0008 #3).
+3. R1.1–R1.6 spec lost in session context handoff (BLOCKED, recorded 2026-12-03 ~10:05 UTC, GitHub time): the Architect's Gate 000 revision list reached GLM only in a truncated chat message; not found in either repo (Docs last commit d6 06:24 UTC; Stonk last commit s2), local staging, upload/, or Drive. Verbatim re-paste requested from USER; no fixes fabricated (ADR-0008 #3).
 4. Google Drive plugin lacks scopes (403 ACCESS_TOKEN_SCOPE_INSUFFICIENT): USER must disconnect/reconnect the plugin with all permissions granted — required for the ADR-0008 #4 DVC remote. No Drive operations until then.
 
 ## Commits (Gate 000 delivery, 2026-12-03, branch `main` both repos)
@@ -23,9 +23,11 @@ GATE 000 (Research Lock): research complete, verdict PASS_WITH_CONDITIONS; **pub
 | s2 | Stonk | `0bafaa32772291d08d684cd3fded8caa10dfa8981fef65035e65fd48ebcc5dbc` | PROJECT_MEMORY.md mirror |
 | d6 | Docs | `35c64d5054647d962f6aa08121e5099fe4f739c61f60ba3d47f2e1b97fb8162a` | MANIFEST.md typo fix (cost_tax_model hash char 2) |
 | d7 | Docs | `1906c424808ca39119f618afc361a3daf37af149bcf5ab0f5587f0b54eaa95fa` | PROJECT_STATE.md (R1 intake, BLOCKED) + decisions/decisions.md (ADR-0008) |
-| s3 | Stonk | (this commit) | PROJECT_MEMORY.md mirror update |
+| s3 | Stonk | `0af53039a189c78946d760d1078de1ed4de7d1b149aff93a6ef8b785fc4f1e13` | PROJECT_MEMORY.md mirror update |
+| d8 | Docs | `1af6bfab817bc220a8db946b7085426d8291613bae31e131766d8a878257d71c` | timestamp corrections (GitHub server time) + d7/s3 SHAs logged |
+| s4 | Stonk | (this commit) | PROJECT_MEMORY.md mirror update (timestamps + SHAs) |
 
-d5/d6/s2 SHAs fetched via `list_commits` 2026-12-03T07:04Z and logged above; d7 SHA fetched from the push result; s3 SHA cannot appear inside its own commit — recorded in the session report to USER; Docs/PROJECT_STATE.md §Commits is authoritative.
+d5/d6/s2/d7 SHAs fetched via `list_commits` (session start, ~10:04 UTC GitHub time); s3 SHA fetched from its push result; d8 SHA fetched via `list_commits` (this session, 10:30 UTC); only the s4 SHA (this commit) cannot appear here — recorded in the session report to USER; Docs/PROJECT_STATE.md §Commits is authoritative.
 
 ## Key resolved facts (details in Docs)
 - Mon–Fri week from 2026-04-06 (was Sun–Thu); sessions 10:30–11:00 pre-open / 11:00–15:00 continuous.
