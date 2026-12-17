@@ -1,0 +1,105 @@
+# STONK costs & taxes — GATE-001 skeleton configs.
+# Effective-dated rows TRANSCRIBED from Docs/RESEARCH_LOCK.md. Every value
+# carries its source row ID and tag. BINDING DUALS carried explicitly:
+# commission BOTH decimal forms (RULING 2); CGT BOTH boundaries (RULING 5);
+# cash_dividend_treatment BOTH forms (RULING 10). No costs maths in code.
+
+commission:
+  broker_schedule:
+    - effective_from: "2024-05-14"
+      variants:
+        exact_derived: [0.36, 0.333, 0.306, 0.27, 0.243]
+        published_rounded: [0.36, 0.33, 0.31, 0.27, 0.24]
+      variant_note: "per cent by turnover slab; BOTH forms build-critical (RULING 2) — every backtest runs BOTH with sensitivity until the contract-note reconciliation"
+      source_row: "row 6 (A60 SEBON AR 4.1.3; A61 Regulation 2064 Sch. 14)"
+      tag: PRIMARY_CONFIRMED
+    - effective_until: "2024-05-13"
+      variants:
+        pre_2081_schedule: [0.40, 0.37, 0.34, 0.30, 0.27]
+      variant_note: "the pre-2081 schedule"
+      source_row: "row 6 (A60/A61)"
+      tag: PRIMARY_CONFIRMED
+  sebon_fee:
+    variants:
+      transaction_form_pct: 0.015
+      annual_total_service_fee_form_pct: 0.6
+    variant_note: "both forms modelled; transition date Gate 002 (RULING 7a)"
+    source_row: "row 5 (A61 Sch. 14 item 5)"
+    tag: SECONDARY_VERIFIED
+  dp_charge:
+    value_rs: 25
+    note: "per scrip per transfer day; side-mapping CONFLICTED (C-10: both-sides vs sell-only)"
+    source_row: "row 5 (C-10)"
+    tag: SECONDARY_VERIFIED
+  commission_split_earlier_form:
+    broker_pct: 79.4
+    nepse_pct: 20
+    sebon_pct: 0.6
+    note: "superseded by the transaction-based SEBON fee"
+    source_row: "row 15"
+    tag: SECONDARY_VERIFIED
+
+cgt:
+  resident_individuals_listed:
+    windows:
+      - effective_until: "2026-07-16"
+        rates_pct: {short_term: 5.0, long_term: 7.5}
+        source_row: "row 7"
+        tag: SECONDARY_VERIFIED
+      - effective_from: "2026-07-17"
+        effective_until_default: "2026-09-15"
+        rates_pct: {short_term: 7.5, long_term: 10.0}
+        source_row: "row 7 (B25/A64)"
+        tag: PRIMARY_CONFIRMED
+      - effective_from_default: "2026-09-16"
+        alternative_effective_from: "2026-09-22"
+        rates_pct: {short_term: 3.75, long_term: 5.0}
+        note: "publication-date default per RULING 5; BOTH boundaries carried — backtests crossing Sep 2026 run BOTH + report the 4-trading-day sensitivity; window NOT primary-anchored (RULING 6: A65 SOURCE_CONFIRMED + secondary; A66 gazette PRIMARY_PENDING)"
+        source_row: "row 7 (RULING 5 + RULING 6)"
+        tag: NOT_PRIMARY_ANCHORED
+    mechanics:
+      final_tax_withheld_at_settlement: true
+      basis: WACC
+      holding_boundary_days: 365
+      lot_ordering: oldest_first
+      source_row: "row 7"
+      tag: SECONDARY_VERIFIED
+
+dividend_tax:
+  resident_companies_wht_pct: 5.0
+  source_row: "row 8"
+  tag: SECONDARY
+
+withholding_taxes:
+  debenture_bond_interest_pct: 6.0
+  mutual_fund_distributions_natural_persons_pct: 5.0
+  dividends_pct: 5.0
+  windfall_gains_pct: 25.0
+  bonus_wht:
+    variants: {five_pct_of_face_value: true, untaxed_at_issuance: true}
+    variant_note: "CONFLICTED (C-08) — the contract-note reconciliation at Gate 002"
+    source_row: "A91; A92 (C-08); A90 (PE/VC/hedge-fund class recorded)"
+    tag: CONFLICTED
+
+close_out:
+  penalty_pct: 20.0
+  edis_window: T+2
+  dp_entry_deadline: "11:00 on the designated clearing date (OCR-read hour, flagged)"
+  source_row: "row 9 (A62 rule 21(2); EDIS per RULING 4)"
+  tag: PRIMARY_CONFIRMED
+
+corporate_actions:
+  adjustment_authority: PRIMARY_CONFIRMED
+  formula: UNKNOWN
+  ex_date_rule: UNKNOWN
+  unknown_note: "the adjustment formula + ex-date rule remain UNKNOWN (do-not-build item 8: NO adjustment logic); Gate 002 = EMPIRICAL DETERMINATION FIRST (RULING 8)"
+  cash_dividend_treatment:
+    variants: ["none", "subtract"]
+    variant_note: "RULING 10: A70 (merodafa) reports NO adjustment; the theoretical form subtracts cash — every backtest crossing a cash-dividend ex-date runs BOTH with sensitivity"
+    source_row: "row 13 (A67; A70; RULING 10)"
+    tag: BINDING_DUAL_RULING_10
+  rights_subscription_price:
+    value_rs: 100
+    note: "normally Rs 100 — the anchored parameter; the formula itself has NO official anchor"
+    source_row: "row 19 (A75)"
+    tag: PRIMARY_CONFIRMED

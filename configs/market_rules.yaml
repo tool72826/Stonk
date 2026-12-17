@@ -1,0 +1,97 @@
+# NEPSE market rules — GATE-001 skeleton configs.
+# Effective-dated rows TRANSCRIBED from Docs/RESEARCH_LOCK.md (Gate 000 APPROVED
+# 2026-12-17). Every value carries its source row ID and tag from the lock.
+# BINDING (RULING 17): bands are DATED PER-SESSION LAYERS — never one
+# close-anchored cap; the row-20 composition residual is flagged UNRESOLVED.
+# No market logic lives in code (do-not-build; reachability only).
+
+calendar:
+  week:
+    - effective_from: "2026-04-06"
+      days: [Mon, Tue, Wed, Thu, Fri]
+      note: "was Sun-Thu before 2026-04-06; closed Sat/Sun/holidays"
+      source_row: "row 1 (A02; A58 PRIMARY_PENDING)"
+      tag: SECONDARY_VERIFIED
+  sessions:
+    - effective_from: "2026-04-06"
+      pre_open: {open: "10:30", close: "11:00"}
+      continuous: {open: "11:00", close: "15:00"}
+      source_row: "row 1 (A02; A58 PRIMARY_PENDING)"
+      tag: SECONDARY_VERIFIED
+
+bands:
+  - effective_from: "2026-04-20"
+    layers:
+      opening_session:
+        limit_pct: 5
+        anchor: previous_day_last_price
+        source_row: "row 20 (A76 rule 12(1))"
+        tag: SECONDARY_VERIFIED
+      continuous:
+        limit_pct: 3
+        anchor: opening_session_established_price
+        anchor_mode: fixed_for_the_day
+        source_row: "row 20 (A76 rule 12(2) verbatim)"
+        tag: SECONDARY_VERIFIED
+      day_cap:
+        limit_pct: 15
+        anchor: opening_session_established_price
+        source_row: "row 20 (A78; RULING 17 ARCHITECT SELF-CORRECTION — NOT previous close)"
+        tag: SECONDARY_VERIFIED
+      pre_market_entry:
+        limit_pct: 15
+        anchor: previous_trading_day_ltp
+        source_row: "row 20 (A76 rule 7(6))"
+        tag: SECONDARY_VERIFIED
+    consequences:
+      effective_day_range_vs_previous_close: {up_pct: 20.75, down_pct: 19.25}
+      source_row: "row 2 (RULING 17)"
+      tag: SECONDARY_VERIFIED
+    composition_residual: UNRESOLVED
+    composition_residual_note: "row 20: whether the fixed 3% continuous entry band confines continuous fills (day cap unreachable intra-session) or re-anchors in practice — the PRIMARY Gate 002 test (RULING 19 TMS VALID LOW/HIGH observation)"
+  - effective_until: "2026-04-19"
+    day_cap:
+      limit_pct: 10
+      source_row: "row 2"
+      tag: SECONDARY_VERIFIED
+
+band_special_cases:
+  no_trade_resumption:
+    after_consecutive_no_trade_days: 15
+    effect: price_change_limit_may_be_opened_for_first_trade
+    source_row: "row 16 (A72; Trading Operation Bylaw 2075 rule 12(4))"
+    tag: PRIMARY_CONFIRMED
+  first_trade_after_listing:
+    price_limit: NEPSE_assigned_per_scrip
+    note: "the IPO first-day band is NOT the ordinary 15% cap; listing-day range up to 3x BOOK VALUE per share"
+    source_row: "row 17 (A73; rule 12(5)) + row 12 (A106)"
+    tag: PRIMARY_CONFIRMED
+
+circuit_breakers:
+  - effective_from: "2026-04-20"
+    index_drop_first_2h_pct: {threshold: 5, action: halt_15_minutes}
+    index_drop_any_time_pct: {threshold: 8, action: close_day}
+    source_row: "row 3 (A76 rule 17(1)-(2))"
+    tag: SECONDARY_VERIFIED
+  - effective_until: "2026-04-19"
+    time_tiered_thresholds_pct: [4, 5, 6]
+    source_row: "row 3 (C-03 RESOLVED)"
+    tag: SECONDARY_VERIFIED
+
+minimum_tick:
+  value_rs: 0.10
+  note: "every order/fill price a multiple of Rs 0.10 (10 paisa)"
+  source_row: "row 18 (A74; rule 13(1))"
+  tag: PRIMARY_CONFIRMED
+
+settlement:
+  cycle: T+2
+  note: "T+1 is pipeline-only, no date"
+  source_row: "row 4 (A62 rule 19(1); A63 rule 5)"
+  tag: PRIMARY_CONFIRMED
+
+margin_regime:
+  live_since: "2026-02-13"
+  note: "market-structure regime vector ONLY — STONK stays long-only + cash (ADR-0002); intraday/short/SLB not live (draft regs 2083)"
+  source_row: "row 11 (A81; A18, A19)"
+  tag: SECONDARY_VERIFIED
