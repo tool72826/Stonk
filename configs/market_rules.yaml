@@ -79,10 +79,17 @@ circuit_breakers:
     tag: SECONDARY_VERIFIED
 
 minimum_tick:
-  value_rs: 0.10
-  note: "every order/fill price a multiple of Rs 0.10 (10 paisa)"
-  source_row: "row 18 (A74; rule 13(1))"
-  tag: PRIMARY_CONFIRMED
+  regimes:
+    - effective_from: "2021-07-18"
+      value_rs: 0.10
+      note: "every order/fill price a multiple of Rs 0.10 (10 paisa); the tick grid changed Rs 1.00 -> Rs 0.10 effective Sunday 2021-07-18 (2078 Shrawan 3)"
+      source_row: "row 18 (A74; rule 13(1)); the 2021-07-18 effective date per A84 (SECONDARY_VERIFIED)"
+      tag: PRIMARY_CONFIRMED
+    - effective_until: "2021-07-17"
+      value_rs: 1.00
+      note: "pre-2021 prices sit on a Rs 1.00 grid; the D15 floorsheet backfill (2014-05-05..) spans the break - price-ladder joins must not assume one grid"
+      source_row: "A84 (architect_assessment_relay, R4.4; companion to A74 rule 13(1))"
+      tag: SECONDARY_VERIFIED
 
 settlement:
   cycle: T+2
