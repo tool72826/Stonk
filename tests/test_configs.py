@@ -107,6 +107,11 @@ def test_sources_register_declared_sources_with_unique_ids():
 
 
 def test_cgt_every_window_short_term_rate_exceeds_long_term():
+    """POLICY-DEPENDENT (GATE-001-close ORDER 2): short_term > long_term holds
+    for the three CURRENT windows as tax POLICY, not mathematics. If a future
+    regime inverts the direction, this test failing is a SIGNAL to review the
+    policy — never adjust the rates to satisfy the test.
+    """
     # GATE-001-cgtfix ORDER 3: the DIRECTION invariant the original landing
     # violated — the primary text (B25/A64) puts the HIGHER rate on holdings
     # of 365 days or fewer, so short_term must exceed long_term in every
