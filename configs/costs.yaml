@@ -43,17 +43,17 @@ cgt:
   resident_individuals_listed:
     windows:
       - effective_until: "2026-07-16"
-        rates_pct: {short_term: 5.0, long_term: 7.5}
+        rates_pct: {short_term: 7.5, long_term: 5.0}
         source_row: "row 7"
         tag: SECONDARY_VERIFIED
       - effective_from: "2026-07-17"
         effective_until_default: "2026-09-15"
-        rates_pct: {short_term: 7.5, long_term: 10.0}
+        rates_pct: {short_term: 10.0, long_term: 7.5}
         source_row: "row 7 (B25/A64)"
         tag: PRIMARY_CONFIRMED
       - effective_from_default: "2026-09-16"
         alternative_effective_from: "2026-09-22"
-        rates_pct: {short_term: 3.75, long_term: 5.0}
+        rates_pct: {short_term: 5.0, long_term: 3.75}
         note: "publication-date default per RULING 5; BOTH boundaries carried — backtests crossing Sep 2026 run BOTH + report the 4-trading-day sensitivity; window NOT primary-anchored (RULING 6: A65 SOURCE_CONFIRMED + secondary; A66 gazette PRIMARY_PENDING)"
         source_row: "row 7 (RULING 5 + RULING 6)"
         tag: NOT_PRIMARY_ANCHORED
