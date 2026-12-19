@@ -94,7 +94,7 @@ minimum_tick:
 settlement:
   cycle: T+2
   note: "T+1 is pipeline-only, no date"
-  source_row: "row 4 (A62 rule 19(1); A63 rule 5)"
+  source_row: "row 4 (A62 rule 19(1); A63 rule 5(क))"
   tag: PRIMARY_CONFIRMED
 
 margin_regime:
