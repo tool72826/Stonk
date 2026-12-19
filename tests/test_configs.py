@@ -104,3 +104,16 @@ def test_sources_register_declared_sources_with_unique_ids():
     assert len(ids) == len(set(ids)), "duplicate source ids"
     for required in ("D14", "D15", "D16"):
         assert required in ids, required
+
+
+def test_cgt_every_window_short_term_rate_exceeds_long_term():
+    # GATE-001-cgtfix ORDER 3: the DIRECTION invariant the original landing
+    # violated — the primary text (B25/A64) puts the HIGHER rate on holdings
+    # of 365 days or fewer, so short_term must exceed long_term in every
+    # window. No earlier test asserted the semantic direction.
+    costs = _load("costs.yaml")
+    windows = costs["cgt"]["resident_individuals_listed"]["windows"]
+    assert windows, "no CGT windows"
+    for window in windows:
+        rates = window["rates_pct"]
+        assert rates["short_term"] > rates["long_term"], str(window)
