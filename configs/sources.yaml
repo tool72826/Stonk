@@ -1,0 +1,89 @@
+# STONK data sources — GATE-001 skeleton configs (registration only).
+# TRANSCRIBED from Docs/RESEARCH_LOCK.md (Data feasibility + register part 3).
+# NO data pipelines before the Gate 002 audit (do-not-build item 4);
+# no source is approved for engine use yet.
+
+sources:
+  - id: D14
+    name: ShareHub
+    role: candidate_primary_daily_spine
+    status: LOCATED
+    source_type: user_provided_inventory
+    base_urls:
+      - https://live.nepsesharehub.com/v1
+      - https://sharehubnepal.com/live/api/v1
+      - https://sharehubnepal.com/live/api/v2
+      - https://sharehubnepal.com/data/api/v1
+      - https://sharehubnepal.com/account/api/v1
+    url_note: "the first two are aliases of the same API"
+    endpoints:
+      - /daily-graph/candle-chart/history
+      - /price-history/graph/candle/{symbol}?time=1W|1M|3M|6M|1Y|5Y|ALL
+      - /floorsheet/bulk-transactions
+      - /dividend
+      - /security/mini-screener
+      - /fundamental/values/{symbol}
+      - /nepselive/market-status
+      - /nepselive/home-page-data
+      - /announcement
+      - /khula-manch/post
+      - /sector/instruments
+      - /candle-chart/list
+    auth: none
+    caveats:
+      - "isAdjust NON-FUNCTIONAL -> prices UNADJUSTED"
+      - "time=ALL returns MONTHLY bars (stocks to 2012, index to 1997); time=5Y is max DAILY (~1156 bars)"
+      - "stock intraday time = unix MILLISECONDS; index ticks = unix SECONDS"
+      - "mini-screener = 918 securities incl. promoter -> snapshot daily as point-in-time, never overwrite"
+  - id: D15
+    name: viking303 Kaggle historical floorsheet
+    role: historical_floorsheet_backfill
+    status: LOCATED
+    url: https://www.kaggle.com/datasets/viking303/nepse-historical-floorsheet
+    coverage: "2014-05-05..2026-04-21; 5.74 GB; 2678 daily CSVs by year (YYYY_MM_DD_floorsheet.csv)"
+    license: CC0
+    upstream: merolagani.com
+    columns: "#, Transact. No., Symbol, Buyer, Seller, Quantity, Rate, Amount, Page, Date"
+    caveats:
+      - "price schema CHANGED 2026-07-23 — handle BOTH: A (<=2026-07-22): Date,#,Symbol,LTP,%Change,High,Low,Open,Qty,Turnover; B (>=2026-07-23) adds Conf,Close,VWAP,Prev Close,Trans,Diff,Range,120/180-day MA,52wk H/L"
+      - "NO time-of-day (daily grain only) — intraday timing from ShareHub/NEPSE only"
+      - "VERIFY whether Transact. No. == NEPSE contractId for cross-source dedup, else define a composite key"
+      - "merolagani provenance -> completeness audit vs official at Gate 002"
+  - id: D16
+    name: viking303 GitHub daily data
+    role: ongoing_daily_floorsheet_and_prices
+    status: LOCATED
+    url: https://github.com/viking303/nepse-data
+    paths:
+      - daily_price_data/data_YYYY-MM-DD_todays_price.csv
+      - nepse_daily_floorsheet/floorsheet_YYYY-MM-DD.csv
+    cadence: "weekdays ~15:15 NPT via Actions"
+    upstream: merolagani
+    license: not_cleared
+  - id: D17
+    name: NEPSE official (nepalstock.com)
+    role: official_reference
+    status: SPA_GATE_401
+    note: "listing APIs 401 without the SPA accessToken; per-event Price Adjusted notice category observed, PDFs API-gated"
+  - id: SEBON
+    name: sebon.gov.np
+    role: official_regulator
+    status: FETCHABLE
+    note: "PDFs repeatedly fetched via curl --http1.1 + browser UA (A59-A62, A67-A69)"
+  - id: CDSC
+    name: cdsc.com.np
+    role: official_depository
+    status: FETCHABLE
+  - id: IRD_NRB_MOF
+    name: ird.gov.np / nrb.org.np / mof.gov.np
+    role: official_macro
+    status: FEASIBLE_UNPROVEN
+
+pending_gate_002:
+  unofficial_api_libraries: [NepseUnofficialApi, NepseAPI-Unofficial]
+  nepsealpha_adjusted_exports: PENDING
+  floorsheet_depth_datasets: PENDING
+  survivorship_delisting_datasets: PENDING
+  d15_d16_note: "same merolagani upstream — NOT independent corroboration of each other"
+
+engine_use_approval: NONE_YET
